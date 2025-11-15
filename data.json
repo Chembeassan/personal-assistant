@@ -1,0 +1,64 @@
+{
+  "userData": {
+    "name": "",
+    "focusAreas": [],
+    "email": "",
+    "lastActive": ""
+  },
+  "focusTasks": [],
+  "habits": [
+    {
+      "id": 1,
+      "name": "Drink 8 glasses of water",
+      "completed": false,
+      "streak": 0,
+      "lastCompleted": null
+    },
+    {
+      "id": 2,
+      "name": "30 minutes of exercise",
+      "completed": false,
+      "streak": 0,
+      "lastCompleted": null
+    },
+    {
+      "id": 3,
+      "name": "Read for 15 minutes",
+      "completed": false,
+      "streak": 0,
+      "lastCompleted": null
+    }
+  ],
+  "projects": [],
+  "notes": [],
+  "energyLogs": [],
+  "calendarEvents": [],
+  "settings": {
+    "theme": "light",
+    "primaryColor": "#4f46e5",
+    "defaultView": "dashboard",
+    "digestTime": "08:00",
+    "notifications": true,
+    "emailDigest": false,
+    "calendarSync": false,
+    "layout": "dashboard"
+  },
+  "rssFeeds": {
+    "tech": [
+      "https://techcrunch.com/feed/",
+      "https://feeds.arstechnica.com/arstechnica/index"
+    ],
+    "productivity": [
+      "https://zenhabits.net/feed/",
+      "https://fs.blog/feed/"
+    ],
+    "learning": [
+      "https://www.freecodecamp.org/news/rss/",
+      "https://css-tricks.com/feed/"
+    ],
+    "news": [
+      "https://rss.cnn.com/rss/edition.rss",
+      "https://feeds.bbci.co.uk/news/rss.xml"
+    ]
+  }
+}

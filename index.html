@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life OS - Your Digital Proxy</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Quick Access Navigation -->
+        <nav class="quick-access">
+            <div class="nav-items">
+                <button class="nav-item active" data-section="dashboard">📊 Dashboard</button>
+                <button class="nav-item" data-section="focus">🎯 Focus</button>
+                <button class="nav-item" data-section="projects">🚀 Projects</button>
+                <button class="nav-item" data-section="mindvault">💡 Mind Vault</button>
+                <button class="nav-item" data-section="habits">📊 Habits</button>
+                <button class="nav-item" data-section="energy">⚡ Energy</button>
+                <button class="btn-text" onclick="viewAnalytics()">📊 Analytics</button>
+                <button class="btn-text" onclick="generateReport()">📈 Report</button>
+            </div>
+        </nav>
+
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 id="greeting">Good Morning!</h1>
+                <div class="header-info">
+                    <div class="date" id="current-date"></div>
+                    <div class="weather" id="weather">Loading weather...</div>
+                </div>
+            </div>
+            <div class="user-actions">
+                <button class="btn-primary" onclick="showDailyDigest()">Daily Digest</button>
+                <button class="btn-secondary" onclick="toggleCustomization()">Customize</button>
+            </div>
+        </header>
+
+        <!-- Central Command Dashboard -->
+        <main class="dashboard" id="main-dashboard">
+            <!-- Left Column -->
+            <div class="column">
+                <!-- Today's Focus & Calendar -->
+                <section class="card focus-card">
+                    <div class="card-header">
+                        <h2>🎯 Today's Big 3</h2>
+                        <span class="card-badge" id="focus-count">0/3</span>
+                    </div>
+                    <ul id="big-three-list" class="task-list">
+                        <!-- Tasks will be loaded here -->
+                    </ul>
+                    <div class="card-actions">
+                        <button class="btn-text" onclick="addFocusItem()">+ Add Task</button>
+                        <button class="btn-text" onclick="clearCompletedFocus()">Clear Completed</button>
+                    </div>
+                </section>
+
+                <!-- Upcoming & Urgent -->
+                <section class="card calendar-card">
+                    <div class="card-header">
+                        <h2>📅 Upcoming & Urgent</h2>
+                        <button class="btn-text" onclick="showCalendarModal()">+ Add Event</button>
+                    </div>
+                    <div id="calendar-events" class="events-list">
+                        <!-- Calendar events will be loaded here -->
+                    </div>
+                    <div class="calendar-actions">
+                        <button class="btn-text" onclick="syncCalendar()">Sync Calendar</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Middle Column -->
+            <div class="column">
+                <!-- Habit Forger -->
+                <section class="card habit-card">
+                    <div class="card-header">
+                        <h2>📊 Habit Forger</h2>
+                        <span class="card-badge" id="habit-streak">0 day streak</span>
+                    </div>
+                    <div id="habits-container" class="habits-list">
+                        <!-- Habits will be loaded here -->
+                    </div>
+                    <div class="add-habit">
+                        <input type="text" id="new-habit" placeholder="New habit...">
+                        <button class="btn-primary" onclick="addHabit()">Add Habit</button>
+                    </div>
+                </section>
+
+                <!-- Project Nexus -->
+                <section class="card project-card">
+                    <div class="card-header">
+                        <h2>🚀 Project Nexus</h2>
+                        <button class="btn-text" onclick="showProjectModal()">+ New Project</button>
+                    </div>
+                    <div class="project-filters">
+                        <select id="project-filter" onchange="filterProjects()">
+                            <option value="all">All Projects</option>
+                            <option value="active">Active</option>
+                            <option value="completed">Completed</option>
+                            <option value="high-energy">High Energy</option>
+                            <option value="low-energy">Low Energy</option>
+                        </select>
+                    </div>
+                    <div id="projects-container" class="projects-grid">
+                        <!-- Projects will be loaded here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="column">
+                <!-- Mind Vault -->
+                <section class="card mindvault-card">
+                    <div class="card-header">
+                        <h2>💡 Mind Vault</h2>
+                        <div class="vault-actions">
+                            <button class="btn-text" onclick="showNoteModal()">+ New Note</button>
+                            <button class="btn-text" onclick="showWeeklyReview()">Weekly Review</button>
+                        </div>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="note-search" placeholder="Search notes..." onkeyup="searchNotes()">
+                        <select id="tag-filter" onchange="filterNotesByTag()">
+                            <option value="">All Tags</option>
+                        </select>
+                    </div>
+                    <div id="notes-container" class="notes-list">
+                        <!-- Notes will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Energy Tracker -->
+                <section class="card energy-card">
+                    <div class="card-header">
+                        <h2>⚡ Energy & Mood Tracker</h2>
+                    </div>
+                    <div class="energy-container">
+                        <div class="energy-input">
+                            <label>Energy Level (1-5):</label>
+                            <div class="energy-stars" id="energy-stars">
+                                <span data-value="1">☆</span>
+                                <span data-value="2">☆</span>
+                                <span data-value="3">☆</span>
+                                <span data-value="4">☆</span>
+                                <span data-value="5">☆</span>
+                            </div>
+                        </div>
+                        <div class="mood-input">
+                            <label>Mood Note:</label>
+                            <input type="text" id="mood-note" placeholder="How are you feeling?">
+                        </div>
+                        <button class="btn-primary" onclick="logEnergy()">Log Energy</button>
+                    </div>
+                    <div class="energy-history" id="energy-history">
+                        <!-- Energy logs will appear here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Curated Information Feed -->
+        <section class="card feed-card">
+            <div class="card-header">
+                <h2>📰 Curated Information Feed</h2>
+                <div class="feed-controls">
+                    <select id="feed-source" onchange="changeFeedSource()">
+                        <option value="tech">Technology</option>
+                        <option value="productivity">Productivity</option>
+                        <option value="learning">Learning</option>
+                        <option value="news">News</option>
+                    </select>
+                    <button class="btn-text" onclick="refreshFeed()">Refresh</button>
+                </div>
+            </div>
+            <div id="information-feed" class="feed-content">
+                <!-- RSS feed content will be loaded here -->
+            </div>
+        </section>
+
+        <!-- AI Assistant Section -->
+        <section class="assistant-section">
+            <!-- Smart Suggestions -->
+            <div class="card suggestions-card">
+                <div class="card-header">
+                    <h2>🤖 Smart Task Suggestions</h2>
+                    <button class="btn-text" onclick="generateSmartSuggestions()">Refresh</button>
+                </div>
+                <div id="smart-suggestions-container">
+                    <!-- Smart suggestions based on energy/time will appear here -->
+                </div>
+            </div>
+
+            <!-- AI Chat Interface -->
+            <div class="chat-section">
+                <div class="chat-header" onclick="toggleChat()">
+                    <h3>💬 Life OS Assistant</h3>
+                    <span class="chat-toggle">−</span>
+                </div>
+                <div class="chat-container" id="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message assistant-message">
+                            <strong>Assistant:</strong> Hi! I'm your Life OS assistant. I can help you plan your day, make decisions, and stay productive. What would you like to work on?
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="chat-input" placeholder="Ask me anything... (try 'I'm bored' or 'Help me decide')" onkeypress="handleChatInput(event)">
+                        <button class="btn-primary" onclick="sendChatMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProjectModal()">&times;</span>
+            <h3>Create New Project</h3>
+            <form id="project-form">
+                <input type="text" id="project-name" placeholder="Project Name" required>
+                <textarea id="project-description" placeholder="Description"></textarea>
+                <div class="form-row">
+                    <select id="project-energy" required>
+                        <option value="">Energy Level</option>
+                        <option value="low">Low Energy</option>
+                        <option value="medium">Medium Energy</option>
+                        <option value="high">High Energy</option>
+                    </select>
+                    <select id="project-time">
+                        <option value="">Time Required</option>
+                        <option value="15min">< 15 min</option>
+                        <option value="30min">30 min</option>
+                        <option value="1hr">1 hour</option>
+                        <option value="2hr">2+ hours</option>
+                    </select>
+                </div>
+                <input type="text" id="project-tags" placeholder="Tags (comma separated)">
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeProjectModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="note-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeNoteModal()">&times;</span>
+            <h3>New Mind Vault Note</h3>
+            <form id="note-form">
+                <input type="text" id="note-title" placeholder="Title" required>
+                <textarea id="note-content" placeholder="Your thoughts..." required></textarea>
+                <input type="text" id="note-tags" placeholder="Tags (e.g., #idea, #project, #personal)">
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeNoteModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="calendar-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCalendarModal()">&times;</span>
+            <h3>Add Calendar Event</h3>
+            <form id="calendar-form">
+                <input type="text" id="event-title" placeholder="Event Title" required>
+                <div class="form-row">
+                    <input type="date" id="event-date" required>
+                    <input type="time" id="event-time">
+                </div>
+                <select id="event-priority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">High Priority</option>
+                    <option value="urgent">Urgent</option>
+                </select>
+                <textarea id="event-notes" placeholder="Additional notes..."></textarea>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeCalendarModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="weekly-review-modal" class="modal">
+        <div class="modal-content wide-modal">
+            <span class="close" onclick="closeWeeklyReview()">&times;</span>
+            <h3>📋 Weekly Review</h3>
+            <div id="weekly-review-content">
+                <!-- Weekly review content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="daily-digest-modal" class="modal">
+        <div class="modal-content wide-modal">
+            <span class="close" onclick="closeDailyDigest()">&times;</span>
+            <h3>📰 Your Daily Digest</h3>
+            <div id="digest-content">
+                <!-- Digest content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Customization Panel -->
+    <div id="customization-panel" class="customization-panel">
+        <div class="customization-header">
+            <h3>Customize Your Life OS</h3>
+            <button class="close-customization" onclick="toggleCustomization()">×</button>
+        </div>
+        <div class="customization-content">
+            <div class="customization-section">
+                <h4>Personal Information</h4>
+                <label>Your Name: <input type="text" id="user-name" placeholder="Enter your name"></label>
+                <label>Focus Areas: <textarea id="focus-areas" placeholder="Your main goals..."></textarea></label>
+                <label>Email for Digest: <input type="email" id="user-email" placeholder="email@example.com"></label>
+            </div>
+            
+            <div class="customization-section">
+                <h4>Appearance</h4>
+                <label>Theme Color: <input type="color" id="theme-color" value="#4f46e5"></label>
+                <label>Dark Mode: <input type="checkbox" id="dark-mode"></label>
+                <label>Layout: 
+                    <select id="layout-preference">
+                        <option value="dashboard">Dashboard</option>
+                        <option value="minimal">Minimal</option>
+                        <option value="focus">Focus Mode</option>
+                    </select>
+                </label>
+            </div>
+            
+            <div class="customization-section">
+                <h4>Preferences</h4>
+                <label>Default View: 
+                    <select id="default-view">
+                        <option value="dashboard">Dashboard</option>
+                        <option value="focus">Focus Mode</option>
+                        <option value="projects">Projects</option>
+                    </select>
+                </label>
+                <label>Daily Digest Time: <input type="time" id="digest-time" value="08:00"></label>
+                <label>Enable Email Digest: <input type="checkbox" id="email-digest"></label>
+            </div>
+
+            <div class="customization-section">
+                <h4>Integrations</h4>
+                <label>RSS Feeds: <textarea id="rss-feeds" placeholder="Enter RSS feed URLs (one per line)"></textarea></label>
+                <label>Calendar Sync: <input type="checkbox" id="calendar-sync"></label>
+            </div>
+            
+            <div class="customization-actions">
+                <button class="btn-primary" onclick="applyCustomization()">Apply Settings</button>
+                <button class="btn-secondary" onclick="resetCustomization()">Reset to Defaults</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    
+
+</body>
+</html>
